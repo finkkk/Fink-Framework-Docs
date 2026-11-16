@@ -38,7 +38,7 @@ export default defineConfig({
     sidebar: [
       {
         text: '入门（Getting Started）',
-        collapsed: true,
+        collapsed: false,
         items: [
           { text: '欢迎使用（Welcome）', link: '/getting-started/welcome/' },
           { text: '安装与初始化（Setup）', link: '/getting-started/setup/' }
@@ -68,7 +68,7 @@ export default defineConfig({
       },
       {
         text: 'UI 系统（UI System）',
-        collapsed: false,
+        collapsed: true,
         items: [
           { text: 'UI 系统概述（Overview）', link: '/ui-system/' },
           { text: 'UI 系统配置（Configuration）', link: '/ui-system/configuration/' },
