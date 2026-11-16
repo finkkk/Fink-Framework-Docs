@@ -196,6 +196,22 @@
 
 ---
 
+## 音频系统
+
+| 现象 | 原因与处理 |
+| --- | --- |
+| 访问 `AudioManager.Instance` 报模块未启用 | 在 `Audio System` 配置页启用音频模块。可选音频逻辑先检查 `AudioManager.IsEnabled`；关闭时访问 `Instance` 会抛出异常。 |
+| 初始化提示 Mixer 或输出分组无效 | 内置模式检查 `res://FinkFramework/Audio/MasterMixer` 及唯一的 Master/Music/SFX 分组；自定义模式检查三个输出属于当前 Mixer，音乐与音效位于全局分组内。 |
+| 音频请求成功但没有声音 | 检查 Clip 路径、AudioListener、Mixer 效果与衰减、全局及分类音量；音效还需确认没有处于 `ToggleAllSounds(false)` 的暂停状态。 |
+| 调节音量后外部 AudioSource 没变化 | 音量 API 只作用于框架持有的播放器，实际音量为全局值与分类值相乘，不写 Mixer 参数或外部播放器。 |
+| 音效越播越多或没有自动清理 | 非循环音效结束后自动回收；循环或需提前打断的音效使用 `StopSound(source)`，批量清理使用 `ClearSound()`。不要直接销毁池化播放器。 |
+| 暂停后恢复是否从头播放 | `ToggleAllSounds(false/true)` 使用 Pause/UnPause 保留音效位置，暂停期间的新音效也保持暂停。音乐可通过成功返回的源调用 `UnPause()` 恢复。 |
+| 句柄完成或进度到 1，却没有成功播放 | 成功和失败都会完成，需检查 `IsFailed`；后发音乐请求、停止、清空或池复用都可能使旧请求失效。 |
+
+详细说明参见[音频系统概述](/audio-system/)、[音频系统配置](/audio-system/configuration/)、[基础使用](/audio-system/basic-usage/)和[运行时 API 使用](/audio-system/api/)。
+
+---
+
 ## 基础系统
 
 ### 单例与生命周期
@@ -220,19 +236,17 @@
 | 无限计时器无法停止 | 保存 `CreateInfiniteTimer` 返回的 ID，使用 `StopTimer`、`RemoveTimer` 或对应的批量控制 API；不要只依赖回调内部的布尔状态。 |
 | 切场景后对象池或计时器残留 | 场景切换会统一清理框架资源；常驻系统中的计时器、事件和外部回调仍建议在业务对象销毁时主动停止或解绑。 |
 
-### 事件、音频与场景
+### 事件与场景
 
 | 现象 | 原因与处理 |
 | --- | --- |
 | 事件监听不触发 | 确认事件枚举值和参数泛型完全一致，注册和触发使用同一事件类型；手动注册必须在合适生命周期执行，并在销毁或禁用时移除。 |
 | 事件触发多次 | 检查重复注册，尤其是 `OnEnable` 中手动注册的代码。`EventAutoBinder.BindAuto` 不要在 `OnEnable` 中调用；它本身就是用于托管启用和禁用绑定关系的工具。 |
 | 粘性事件注册后没有立即收到值 | 只有使用 `sticky: true` 注册，并且事件此前已经成功触发过，监听者才会收到最近一次的值。粘性事件不适合每帧或高频输入。 |
-| 音频播放没有声音 | 检查 `Resources/Audio/MasterMixer` 是否存在、Music/SFX MixerGroup 是否能被找到、音量参数是否被设为静音，以及音频资源路径和类型是否正确。 |
-| 音效越播越多或没有自动清理 | 音效由对象池创建 AudioSource，并在播放结束后的清理周期回收。停止指定音效使用 `StopSound(source)`，场景切换或模块重置时使用 `ClearSound()`。 |
 | 场景异步加载后逻辑立即执行 | `ScenesManager.LoadSceneAsync` 直接返回 Unity `AsyncOperation`，不会替业务判断完成。调用方应自行检查 `isDone` 或监听 `completed`。 |
 | 场景切换后仍有旧 UI、资源或事件 | 使用框架场景切换入口触发统一的切换前清理；不要绕过场景系统自行加载后再假设 Pool、UI、ResLoad 和 Event 状态会自动清空。 |
 
-详细说明参见[单例模式](/core-systems/singleton/)、[对象池系统](/core-systems/object-pool/)、[生命周期系统](/core-systems/mono/)、[定时系统](/core-systems/timer/)、[事件系统](/core-systems/event/)、[音频系统](/core-systems/audio/)和[场景切换系统](/core-systems/scene/)。
+详细说明参见[单例模式](/core-systems/singleton/)、[对象池系统](/core-systems/object-pool/)、[生命周期系统](/core-systems/mono/)、[定时系统](/core-systems/timer/)、[事件系统](/core-systems/event/)和[场景切换系统](/core-systems/scene/)。
 
 ---
 

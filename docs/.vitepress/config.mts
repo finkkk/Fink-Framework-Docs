@@ -101,6 +101,16 @@ export default defineConfig({
         ]
       },
       {
+        text: '音频系统（Audio System）',
+        collapsed: true,
+        items: [
+          { text: '音频系统概述（Overview）', link: '/audio-system/' },
+          { text: '音频系统配置（Configuration）', link: '/audio-system/configuration/' },
+          { text: '基础使用（Basic Usage）', link: '/audio-system/basic-usage/' },
+          { text: '运行时 API 使用（API）', link: '/audio-system/api/' }
+        ]
+      },
+      {
         text: '本地化系统（Localization）',
         collapsed: true,
         items: [
@@ -119,7 +129,6 @@ export default defineConfig({
           { text: '对象池系统（ObjectPool）', link: '/core-systems/object-pool/' },
           { text: '生命周期系统（Mono）', link: '/core-systems/mono/' },
           { text: '定时系统（Timer）', link: '/core-systems/timer/' },
-          { text: '音效系统（Audio）', link: '/core-systems/audio/' },
           { text: '场景切换系统（Scene）', link: '/core-systems/scene/' },
           { text: '事件系统（Event）', link: '/core-systems/event/' }
         ]

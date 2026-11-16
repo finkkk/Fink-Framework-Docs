@@ -84,11 +84,13 @@ Assets/Scripts
 
 其余选项通常保持默认即可：
 
-- **启用音频模块**：项目完全不使用框架音频系统时可以关闭；
 - **强制关闭 XR / 新输入系统 / URP**：默认关闭，让框架自动检测项目环境。只有项目明确不使用已安装的功能时才开启；
 - **启用编辑器加载打包检测**：建议保持开启。构建前会检查 `editor://` 路径引用，避免编辑器专用资源被错误带入运行时。
+- **启用音频配置打包检测**：默认开启，构建前检查 Mixer 和输出分组；音频模块关闭时跳过检查，详见[音频系统配置](/audio-system/configuration/)。
 
 这些选项不需要额外初始化，按项目实际情况调整即可。
+
+音频模块的启停开关位于独立的 `Audio System` 页面，项目不使用框架音频系统时可在该页关闭。
 
 ## 6. 各系统的初始化配置
 
@@ -100,6 +102,7 @@ Assets/Scripts
 | UI 渲染、面板生成、输入导航与面板资源路径 | [UI 系统配置](/ui-system/configuration/) |
 | 输入设备检测与设备切换策略 | [输入系统配置](/input-system/configuration/) |
 | AssetBundle、Addressables 与自定义资源后端 | [资源后端配置](/resload/configuration/) |
+| 音频模块开关、Mixer 与音乐/音效输出分组 | [音频系统配置](/audio-system/configuration/) |
 | 本地化初始化 | [本地化配置](/localization/configuration/) |
 
 完成全局脚本根目录设置后，就可以按项目实际需要进入相应模块继续配置和使用。

@@ -23,8 +23,8 @@ import { withBase } from 'vitepress'
 </div>
 
 <div class="docs-version-meta" aria-label="文档版本信息">
-  <span class="docs-version-meta__item"><span>文档更新日期</span><time datetime="2026-10-15">2026.10.16</time></span>
-  <span class="docs-version-meta__item"><span>适用版本</span><a :href="withBase('/appendix/changelog/#v1-1-4')">v1.1.5</a></span>
+  <span class="docs-version-meta__item"><span>文档更新日期</span><time datetime="2026-10-15">2026.11.16</time></span>
+  <span class="docs-version-meta__item"><span>适用版本</span><a :href="withBase('/appendix/changelog/#v1-1-4')">v1.1.6</a></span>
 </div>
 
 ## 框架简介
@@ -44,8 +44,9 @@ Fink Framework 是一套面向 Unity 游戏项目的开发基础框架，围绕 
 | 数据管线 | 覆盖 Excel → C# → JSON → Binary 的处理流程，包含代码生成、字段校验、数据 QA、清单生成与路径管理。Binary 模式支持 AES 加密。 |
 | 存档系统 | 提供强类型槽位/全局存档、UniTask 异步读写、自动存档、原子替换、即时与历史备份、损坏恢复及旧 Schema 成员重命名兼容；序列化、AES 与压缩能力复用 DataUtil。 |
 | 资源加载 | 统一同步、异步与句柄式接口；通过 Provider 机制支持 Resources、Editor、File、Web、AssetBundle 与 Addressables。 |
+| 音频系统 | 支持内置与自定义 Mixer、音乐和池化音效、全局与分类音量，以及异步请求失效和资源回收。 |
 | 项目设置 | 在 Project Settings 中集中管理框架、数据管线、存档系统、资源后端、输入、本地化与 UI 等配置；存档 AES 策略复用 Data Pipeline。 |
-| 运行时基础服务 | 内置单例、事件、计时器、对象池、场景切换、输入、音频、日志、数学与 Gizmos 可视化工具。 |
+| 运行时基础服务 | 内置单例、事件、计时器、对象池、场景切换、输入、日志、数学与 Gizmos 可视化工具。 |
 | 编辑器工具 | 提供数据处理、本地化管理、UI 构建、项目统计、框架欢迎页与设置面板，形成从配置到导出的工作流。 |
 
 ## 适用场景
@@ -64,7 +65,8 @@ Assets/FinkFramework/
 │   ├── Data/                # 数据读取、序列化与管线路径
 │   ├── Save/                # 槽位/全局存档、备份恢复与 Schema 兼容
 │   ├── ResLoad/             # Provider 化资源加载
-│   ├── Audio/ Pool/ Timer/  # 常用运行时服务
+│   ├── Audio/               # 音乐、音效、音量与播放资源管理
+│   ├── Pool/ Timer/         # 常用运行时服务
 │   └── ...
 ├── Editor/                  # 数据、本地化、UI、设置与统计工具
 └── Plugins/                 # 随框架分发的第三方依赖
@@ -111,6 +113,7 @@ UniTask、Odin Serializer、Newtonsoft.Json 和 ExcelDataReader 已随发行包�
 - [资源加载（ResLoad）](/resload/)：通过 Provider 统一管理 Resources、本地文件、网络、AssetBundle 与 Addressables。
 - [本地化系统（Localization）](/localization/)：配置语言、文本表、资源表与运行时语言切换，并使用 Excel 工具维护文本表。
 - [输入系统（Input System）](/input-system/)：检测输入设备并绑定键鼠事件，区分设备识别、设备切换与输入监听。
+- [音频系统（Audio System）](/audio-system/)：配置内置或自定义 Mixer，统一播放音乐与音效，管理全局及分类音量和异步播放请求。
 
 ### 3. 使用基础系统
 
@@ -118,7 +121,6 @@ UniTask、Odin Serializer、Newtonsoft.Json 和 ExcelDataReader 已随发行包�
 - [对象池系统（ObjectPool）](/core-systems/object-pool/)：复用 GameObject 与普通 C# 对象，减少频繁创建和销毁带来的开销。
 - [生命周期系统（Mono）](/core-systems/mono/)：为普通类统一提供 Update、FixedUpdate、LateUpdate 与 Gizmos 回调。
 - [定时系统（Timer）](/core-systems/timer/)：提供普通计时、真实计时、一次性计时和循环计时，并支持暂停、恢复与移除。
-- [音效系统（Audio）](/core-systems/audio/)：统一播放背景音乐与音效，通过 Mixer、异步加载和对象池管理音频资源。
 - [场景切换系统（Scene）](/core-systems/scene/)：提供普通场景切换、叠加场景加载、活动场景管理与按句柄卸载，以及对应清理策略。
 - [事件系统（Event）](/core-systems/event/)：基于枚举事件标识，支持无参数、单参数、双参数事件和自动绑定解绑。
 
