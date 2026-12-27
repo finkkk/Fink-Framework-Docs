@@ -18,7 +18,10 @@
 
 | 现象 | 原因与处理 |
 | --- | --- |
-| 导入 UnityPackage 后出现大量重复类型或命名空间错误 | 检查项目中是否已经存在 UniTask、Odin Serializer、Newtonsoft.Json 或 ExcelDataReader 的另一份程序集。框架发行包已经提供这些依赖，删除或排除重复版本后重新编译。 |
+| 导入 UnityPackage 或 UPM 包后出现大量重复类型或命名空间错误 | 检查项目中是否同时安装了两套 Fink Framework，或已经存在 UniTask、Odin Serializer、Newtonsoft.Json、ExcelDataReader 的另一份程序集。两种渠道均内置 UniTask；UPM 通过 `com.unity.nuget.newtonsoft-json` 引入 Newtonsoft.Json，若已有手工导入的 DLL 请排重后重新编译。 |
+| 通过 Git URL 安装报错找不到 `package.json` | 仓库 `main` 分支根目录是 Unity 开发工程，没有 `package.json`。Git URL 必须携带对应版本的标签，例如 `https://github.com/finkkk/Fink-Framework.git#upm-1.2.1`，且该标签已发布到远端。 |
+| 想从传统 `.unitypackage` 切换到 UPM | 先备份项目并退出 Unity，移除 `Assets/FinkFramework` 及其 `.meta`；若业务代码已依赖框架，在重新打开 Unity 前先在 `Packages/manifest.json` 添加 UPM 依赖，避免编译报错。配置、语言表和生成数据沿用原路径。 |
+| UPM 安装后点击“检查更新”如何升级 | Git UPM 安装可确认由 Package Manager 一键升级至目标 `upm-<版本>` 标签，也可复制新版 Git URL 手动更新；离线 `.tgz` 需从 Release 下载新版并通过 **Add package from tarball** 更新。 |
 | 导入完成但没有弹出欢迎窗口 | 先等待 Unity 完成脚本编译，再检查 Console 是否有编译错误。欢迎窗口属于 Editor 工具，编译未完成或 Editor 程序集加载失败时不会正常显示。 |
 | 生成的代码不在预期目录 | 检查 `Edit → Project Settings → Fink Framework` 中的“全局脚本根目录”。该设置填写的是 `Assets/` 后的相对路径，例如 `Scripts` 最终对应 `Assets/Scripts`。 |
 | 修改设置后代码生成路径没有变化 | 修改自定义路径后需要点击面板中的应用或保存按钮；同时确认路径没有重复填写 `Assets/`，也没有使用绝对路径或跳出项目的路径。 |
@@ -149,6 +152,7 @@
 | 资源被过早释放 | 检查每次成功加载是否都与一次卸载配对，是否有多个业务模块共享资源，以及是否错误地对仍在使用的资源传入了 `isDel: true`。 |
 | `UnloadUnusedAssets` 没有清理某个记录 | 该接口只处理 `refCount == 0 && isDel == true` 的记录。需要彻底清空时使用 `ClearDicAsync`，并等待其完成。 |
 | 批量加载完成但 `Results` 中有 `null` | 批量完成只表示所有路径都已处理，不表示全部成功。当前实现按顺序加载，失败项会以 `null` 保留在原位置，业务代码必须逐项检查。 |
+| `ClearDic` 后内置音频 Mixer 或活跃 BGM 是否会被卸载 | v1.2.0 起新增常驻资源锁定（pinned）机制。`ResManager.ClearDic` / `ClearDicAsync` 默认 `includePinned = false`，切场景清理时会保留常驻资源，不再误卸载内置 Mixer 与活跃 BGM。 |
 | 清理时正在加载的请求被打断 | `ClearDic` 和 `ClearDicAsync` 不会强制中断 Provider 请求；它们会标记待清理记录，等待请求结束后再完成释放。同步入口如存在进行中请求，应通过回调判断最终完成。 |
 
 详细说明参见[资源加载基础使用](/resload/basic-usage/)和[资源插件系统](/resload/provider/)。
@@ -271,7 +275,7 @@
 | 问题 | 说明 |
 | --- | --- |
 | 框架是否可以商用或二次开发 | 可以。项目采用 MIT License。二次分发框架代码时应保留原始 LICENSE 文件和版权声明。 |
-| 自动更新会不会覆盖业务代码 | 自动更新只替换 `Assets/FinkFramework` 框架目录，不应把业务脚本放在该目录内。项目生成的业务代码应放在全局脚本根目录或自定义的外部输出目录。 |
+| 自动更新会不会覆盖业务代码 | 传统 `.unitypackage` 自动更新只替换 `Assets/FinkFramework` 框架目录，Git UPM 更新由 Package Manager 管理对应包目录，两者都不会覆盖配置、数据文件或生成的业务脚本。 |
 | 如何报告问题或贡献代码 | 可以在 GitHub 提交 Issue、Pull Request、文档修改或示例项目。提交问题时请附 Unity 版本、框架版本、复现步骤、Console 首个错误和相关配置。 |
 | 是否需要赞助 | 框架免费使用。可以通过 GitHub Star、分享项目或爱发电支持维护。详情参见[支持与致谢](/appendix/credits/)。 |
 

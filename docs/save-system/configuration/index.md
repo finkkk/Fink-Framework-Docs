@@ -1,12 +1,12 @@
 # 存档系统配置
 
-存档系统配置位于 `Edit` → `Project Settings` → `Fink Framework` → `Save System`。面板修改的内容会写入：
+存档系统配置位于 `Edit` → `Project Settings` → `Fink Framework` → `Save System`。面板修改的内容会写入独立的模块资产：
 
 ```text
-Assets/FinkFramework_Assets/Resources/FinkFramework/Settings/Global/GlobalSettingsAsset.asset
+Assets/FinkFramework_Assets/Resources/FinkFramework/Settings/SaveSettingsAsset.asset
 ```
 
-运行时由 `GlobalSettingsRuntimeLoader` 加载这份资源。请保留资源路径和文件名，否则 `SavesManager` 无法初始化。
+由 `GlobalSettingsAsset` 保存引用，运行时由 `SaveSettingsRuntimeLoader` 加载；如果资产缺失，框架会自动补建默认配置或回退到内存默认值。
 
 ## 1. 存档数据格式
 
@@ -58,7 +58,7 @@ Assets/FinkFramework_Assets/Resources/FinkFramework/Settings/Global/GlobalSettin
 | `SaveHistoryLimit` | `5` |
 | `EnableSaveCompression` | `false` |
 
-AES 开关和密码属于全局数据配置，默认是否启用以 `GlobalSettingsAsset` 中的实际设置为准；存档仅在 Binary 模式下读取这两个配置。
+AES 开关和密码自 `v1.1.6` 起由 `SaveSettingsAsset` 独立维护（默认开启，发布前建议修改默认密码）；仅在 Binary 模式下生效，压缩与加密自 `v1.2.0` 起在后台线程执行。
 
 ## 4. 历史备份
 
@@ -87,14 +87,14 @@ AES 开关和密码属于全局数据配置，默认是否启用以 `GlobalSetti
 
 ## 6. AES 加密
 
-存档页面不重复维护 AES 设置。Binary 存档复用 `Data Pipeline` 页面中的：
+存档系统自 `v1.1.6` 起在 `Save System` 页面独立维护自己的 AES 设置（与 `Data Pipeline` 相互独立）：
 
 | 字段 | 作用 |
 | --- | --- |
-| `EnableEncryption` | 是否对 Binary Payload 启用 AES |
+| `EnableEncryption` | 是否对 Binary Payload 启用 AES（默认 `true`） |
 | `Password` | AES 使用的密码 |
 
-JSON 存档始终以明文保存，即使全局加密开关已经启用。
+自 `v1.2.0` 起，Binary 加密升级为**随机 Salt / IV 并附带 HMAC-SHA256 完整性校验**（仍兼容读取旧版密文），且压缩与加密均移至后台线程执行。JSON 存档始终以明文保存，即使加密开关已启用。
 
 ::: danger 修改 AES 密码会影响旧档
 已有加密存档依赖写入时的密码。修改密码后，旧档会因解密失败而不可读，除非先用旧密码加载并以新密码重新保存。发布前应替换框架默认密码，并制定密钥迁移策略。

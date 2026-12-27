@@ -10,7 +10,7 @@ import { withBase } from 'vitepress'
 <p align="center">面向 Unity 项目的轻量开发框架与编辑器工具集</p>
 
 <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0">
-  <a href="https://finkkk.cn/docs/fink-framework">
+  <a href="https://www.finkkk.cn/fink-framework">
     <img src="https://img.shields.io/badge/Docs-blue?style=flat-square" alt="Documentation">
   </a>
   <a href="https://github.com/finkkk/Fink-Framework/stargazers">
@@ -23,8 +23,8 @@ import { withBase } from 'vitepress'
 </div>
 
 <div class="docs-version-meta" aria-label="文档版本信息">
-  <span class="docs-version-meta__item"><span>文档更新日期</span><time datetime="2026-10-15">2026.11.16</time></span>
-  <span class="docs-version-meta__item"><span>适用版本</span><a :href="withBase('/appendix/changelog/#v1-1-4')">v1.1.6</a></span>
+  <span class="docs-version-meta__item"><span>文档更新日期</span><time datetime="2026-12-27">2026.12.27</time></span>
+  <span class="docs-version-meta__item"><span>适用版本</span><a :href="withBase('/appendix/changelog/#v1-2-1')">v1.2.1</a></span>
 </div>
 
 ## 框架简介
@@ -42,10 +42,10 @@ Fink Framework 是一套面向 Unity 游戏项目的开发基础框架，围绕 
 | UI 系统 | 重构后的 UI 架构，支持异步加载、面板生命周期、参数注入、转场、导航、模态遮罩、多 Surface 与多 Canvas 场景。 |
 | 本地化系统 | 提供语言设置、运行时清单、文本与资源表、格式化、语言回退，以及导入、导出、质量检查等编辑器工具链。 |
 | 数据管线 | 覆盖 Excel → C# → JSON → Binary 的处理流程，包含代码生成、字段校验、数据 QA、清单生成与路径管理。Binary 模式支持 AES 加密。 |
-| 存档系统 | 提供强类型槽位/全局存档、UniTask 异步读写、自动存档、原子替换、即时与历史备份、损坏恢复及旧 Schema 成员重命名兼容；序列化、AES 与压缩能力复用 DataUtil。 |
-| 资源加载 | 统一同步、异步与句柄式接口；通过 Provider 机制支持 Resources、Editor、File、Web、AssetBundle 与 Addressables。 |
+| 存档系统 | 提供强类型槽位/全局存档、UniTask 异步读写、自动存档、原子替换、即时与历史备份、损坏恢复及旧 Schema 成员重命名兼容；Binary 模式支持后台压缩与 AES + HMAC-SHA256 校验（兼容读取旧密文）。 |
+| 资源加载 | 统一同步、异步与句柄式接口；支持常驻资源锁定保护（切场景清理默认保留），通过 Provider 机制支持 Resources、Editor、File、Web、AssetBundle 与 Addressables。 |
 | 音频系统 | 支持内置与自定义 Mixer、音乐和池化音效、全局与分类音量，以及异步请求失效和资源回收。 |
-| 项目设置 | 在 Project Settings 中集中管理框架、数据管线、存档系统、资源后端、输入、本地化与 UI 等配置；存档 AES 策略复用 Data Pipeline。 |
+| 项目设置 | 在 Project Settings 中集中管理框架、数据管线、存档系统、资源后端、输入、本地化、音频与 UI 等配置；数据管线与存档各自维护独立的 AES 配置。 |
 | 运行时基础服务 | 内置单例、事件、计时器、对象池、场景切换、输入、日志、数学与 Gizmos 可视化工具。 |
 | 编辑器工具 | 提供数据处理、本地化管理、UI 构建、项目统计、框架欢迎页与设置面板，形成从配置到导出的工作流。 |
 
@@ -84,11 +84,12 @@ Assets/FinkFramework/
 
 | 项目 | 要求 |
 | --- | --- |
-| Unity 版本 | Unity 2021.3+、Unity 2022.3+（推荐）或 Unity 6及以上 |
+| Unity 版本 | Unity 2022.3+（推荐，开发工程 2022.3.62f2）或 Unity 6.7（Git UPM 已验证） |
+| 安装方式 | Git UPM（`#upm-<版本>`）、离线 `.tgz` 或传统 `.unitypackage` |
 | 编码格式 | UTF-8 without BOM |
 | 许可证 | MIT License |
 
-UniTask、Odin Serializer、Newtonsoft.Json 和 ExcelDataReader 已随发行包提供。导入前请先阅读[依赖说明](/getting-started/setup/#_2-框架依赖说明)，避免项目内出现重复程序集。
+UniTask、Odin Serializer 和 ExcelDataReader 均随发行包提供；Newtonsoft.Json 在 `.unitypackage` 中内置 DLL，在 UPM 渠道中通过 Unity 官方包 `com.unity.nuget.newtonsoft-json` 管理。安装前请先阅读[依赖说明](/getting-started/setup/#_2-框架依赖说明)，避免项目内出现重复程序集。
 
 ## 当前边界
 
@@ -103,7 +104,7 @@ UniTask、Odin Serializer、Newtonsoft.Json 和 ExcelDataReader 已随发行包�
 
 ### 1. 安装与初始化
 
-- [安装与初始化（Setup）](/getting-started/setup/)：导入 UnityPackage，设置脚本根目录，完成 Framework 全局配置。
+- [安装与初始化（Setup）](/getting-started/setup/)：通过 Git UPM、离线 `.tgz` 或传统 `.unitypackage` 安装，设置脚本根目录并完成全局配置。
 
 ### 2. 使用核心系统
 
@@ -161,7 +162,7 @@ UniTask、Odin Serializer、Newtonsoft.Json 和 ExcelDataReader 已随发行包�
 
 ## 开源协议与联系方式
 
-本项目采用 [MIT License](https://github.com/finkkk/Fink-Framework-Docs/blob/main/LICENSE) 开源。
+本项目采用 [MIT License](https://github.com/finkkk/Fink-Framework/blob/main/LICENSE) 开源。
 
 如果你在使用过程中遇到问题，或希望讨论框架设计、模块扩展、贡献代码等内容，欢迎加入QQ群聊一起讨论：
 

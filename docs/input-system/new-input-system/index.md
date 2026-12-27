@@ -70,7 +70,7 @@ using UnityEngine.InputSystem;
 NewInputBindingResult result = NewInputManager.Instance.Initialize(playerInput);
 ```
 
-`Initialize(PlayerInput)` 默认直接管理 `PlayerInput` 当前使用的 Actions，不额外克隆。传入 `cloneActions: true` 时，管理器会创建副本并暂时替换 `playerInput.actions`；调用 `Shutdown` 后会恢复原始资产。
+`Initialize(PlayerInput)` 自 `v1.2.0` 起默认克隆源资产（`cloneActions: true`），避免运行时改键覆盖项目中的源 `.inputactions` 资产；管理器会创建副本并暂时替换 `playerInput.actions`，调用 `Shutdown` 后会恢复原始资产。如确实需要直接管理原资产，可显式传入 `cloneActions: false`。
 
 ### 关闭管理器
 

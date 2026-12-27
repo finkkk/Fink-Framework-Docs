@@ -173,7 +173,7 @@ ResManager.TryGetInstance()?.ClearDic()
 
 ### 5.4 事件与资源清理
 
-场景切换前会清空 `EventManager` 中的事件记录，并调用 `ResManager.ClearDic()` 清理资源缓存。跨场景对象如果仍需要使用资源，应由业务自行设计持久化和重新加载策略。
+场景切换前会清空 `EventManager` 中的事件记录，并调用 `ResManager.ClearDic()` 清理资源缓存。自 `v1.2.0` 起，`ClearDic` / `ClearDicAsync` 默认保留通过 `SetPinned<T>(fullPath, true)` 标记的常驻资源（例如内置音频 Mixer 与活跃 BGM）；非锁定资源会被正常清理，跨场景对象若仍需使用非锁定资源，应自行管理重新加载策略。
 
 在非 Unity Editor 构建中，框架还会手动调用一次 `System.GC.Collect()`；编辑器环境不会执行这一步，避免影响编辑器调试体验。
 
@@ -234,7 +234,7 @@ public Task UnloadAsync(
 | --- | --- | --- |
 | `Scene` | `UnityEngine.SceneManagement.Scene` | 本次加载得到的 Unity 场景实例 |
 | `Name` | `string` | 场景名 |
-| `InstanceId` / `Handle` | `int` | 同一个 Unity 场景实例句柄值 |
+| `InstanceId` / `Handle` | `int`（Unity 6.5+ 为 `ulong`） | 同一个 Unity 场景实例句柄值（`UNITY_6000_5_OR_NEWER` 下通过 `Scene.handle.GetRawData()` 获取；场景身份判断可直接比较 `Scene`） |
 | `IsLoaded` | `bool` | 场景是否仍有效且已加载 |
 
 卸载时保存并传入对应 `SceneHandle`，不要仅靠场景名识别实例。空句柄会抛出 `ArgumentNullException`；设置活动场景或卸载已失效句柄会抛出 `InvalidOperationException`。

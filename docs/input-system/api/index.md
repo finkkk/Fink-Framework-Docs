@@ -69,7 +69,7 @@ public enum InputConflictMode
 | 方法 | 说明 |
 | --- | --- |
 | `Initialize(InputActionAsset, bool, bool)` | 使用资产初始化；默认克隆运行时副本并启用全部 Map |
-| `Initialize(PlayerInput, bool)` | 使用 `PlayerInput` 当前 Actions 初始化 |
+| `Initialize(PlayerInput, bool)` | 使用 `PlayerInput` 当前 Actions 初始化（`v1.2.0` 起 `cloneActions` 默认为 `true`） |
 | `Shutdown()` | 停止改键、解除回调并释放管理器创建的资产 |
 | `EnableAll()` | 启用全部 Action Map |
 | `DisableAll()` | 禁用全部 Action Map，不清除覆盖 |

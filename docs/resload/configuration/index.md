@@ -26,6 +26,8 @@
 
 框架负责运行时加载与引用管理，不提供完整的 AssetBundle 构建、下载、版本校验或差分更新工具。项目需要自行准备对应的构建与发布流程。
 
+> `v1.2.0` 起统一了后端配置资产命名：若旧工程仍存在 `AssetBundleBackendSettings.asset` 或 `AddressablesBackendSettings.asset`，请连同 `.meta` 补齐 `Asset` 后缀（改为 `AssetBundleBackendSettingsAsset.asset` / `AddressablesBackendSettingsAsset.asset`）。
+
 ## 3. Addressables 详细设置
 
 选择 `Addressables` 后，可设置是否允许同步加载。该选项默认关闭。
@@ -46,4 +48,5 @@ UI 面板默认仍从 Resources 加载。要跟随 Addressables，在 [UI Settin
 
 - 在项目早期确定唯一的主要构建型资源后端，避免同时维护多套发布流程；
 - 切换后端后，重新验证初始化、同步与异步加载、引用释放以及异常处理；
-- 后端配置完成后，继续阅读[基础使用](/resload/basic-usage/)；需要扩展资源来源时再阅读[资源插件系统](/resload/provider/)。
+- 后端配置完成后，继续阅读[基础使用](/resload/basic-usage/)；需要扩展资源来源时再阅读[资源插件系统](/resload/provider/)；
+- 自 `v1.2.0` 起，`ResManager` 支持常驻资源锁定（`SetPinned<T>` / `IsPinned<T>`），`ClearDic` / `ClearDicAsync` 默认 `includePinned = false` 以保留常驻资源（内置音频 Mixer 与活跃 BGM 不会在切场景时被误卸载）。

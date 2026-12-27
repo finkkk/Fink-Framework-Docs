@@ -4,6 +4,37 @@
 
 ---
 
+### v1.2.1 <span style="font-size:0.8em; color:gray; font-weight:normal;">— 2026-12-27</span> {#v1-2-1}
+
+双渠道发布、编辑器工具兼容与 Unity 6.7 适配
+
+- 新增 Git UPM 与离线 `.tgz` 安装渠道，继续提供传统 `.unitypackage`；两种渠道均内置 UniTask，UPM 通过 Unity 官方包管理 Newtonsoft.Json 依赖。
+- 统一编辑器资源定位，支持从两种安装位置读取欢迎页 Logo、Excel 代码模板、UI 模板及示例控件。项目配置和生成数据继续使用原有目录。
+- 按安装方式处理更新。传统包支持原有更新、重装与失败恢复；Git 安装可确认由 Package Manager 一键升级，也可复制目标版本的 Git URL。UPM 安装会跳过传统包的恢复日志。
+- 适配 Unity 6.7 的 UniTask Tracker 树控件和场景句柄 API。UI 面板与画布按场景实例处理归属、卸载清理及运行时诊断。
+- 延后自动更新检查，并在清理初始化配置对象前检查其持久化状态，修复首次创建配置时的资产错误。
+- 新增维护者打包脚本及 Windows 双击入口 `Tools/Pack-FinkFramework.bat`（兼容 PowerShell 5.1 / 7+），支持 6 种交互模式：仅导出 UPM、仅打包 `.unitypackage`、完整双渠道打包、打包并推送、仅推送已有 UPM 标签与仅创建 GitHub Release（含 README 示例版本自动同步）。
+
+PS: 从传统包切换到 UPM 前请备份项目并移除旧框架副本，同一项目只保留一套框架与 UniTask。Unity 6.5 及以上的 `SceneHandle.InstanceId` 和 `Handle` 返回 `ulong`，场景身份判断可直接比较 `Scene`。
+
+---
+
+### v1.2.0 <span style="font-size:0.8em; color:gray; font-weight:normal;">— 2026-12-27</span>
+
+全框架稳定性加固、安全升级与性能优化
+
+- 存档与加密升级：AES 加密升级为随机 Salt/IV 并增加 HMAC-SHA256 完整性校验（兼容读取旧版密文）；压缩与加密移至后台线程执行，存档头改为流式读取，并修复并发读档、锁隔离、备份轮转顺序及自动存档释放等问题。
+- 资源加载与常驻保护：新增资源常驻锁定机制，切场景清理缓存时默认保留常驻资源（内置音频 Mixer 与活跃 BGM 不再被误卸载）；修复 Web/File 路径解析、AssetBundle 依赖计数及 Addressables 异常回滚问题。
+- 核心服务修复与去 GC：修复计时器漂移与回调移除死循环、事件多绑定漏触发、对象池失效重建及关闭 Domain Reload 的状态残留；优化帧循环、事件、输入与对象池热路径，消除高频分配与线性查找开销。
+- UI 系统修复与提速：修复取消转场导致面板不可交互、重入状态错乱、URP Overlay 相机异常及输入后端隔离问题；合并面板初始化遍历并优化安全区与运行时调试器交互。
+- 输入系统修复与统一：修复新输入系统宏误判、默认空覆盖导入失败、非 Button 动作取消绑定及旧输入互换键位读档冲突问题；统一旧输入绑定命名空间并补齐按键合法性校验。
+- 数据管线与本地化完善：修复字符串列标点误改、遗漏基础类型、清单大小写冲突及生成代码触发无效重编译的问题；修复本地化并发取消、语言切换回写与占位符转义不一致，并优化查表性能。
+- 编辑器工具与设置优化：修复框架更新器包名校验失效、构建检查误报与纹理泄漏问题；缓存编辑器常用样式与高频界面查询，简化音频设置页并统一资源后端配置资产命名。
+
+PS: 少量迁移说明：`LegacyInputBinding` 命名空间统一调整为 `FinkFramework.Runtime.Input.LegacyInput`；旧工程若存在 `AssetBundleBackendSettings.asset` 或 `AddressablesBackendSettings.asset`，请连同 `.meta` 补齐 `Asset` 后缀；`NewInputManager.Initialize(PlayerInput)` 默认启用资产克隆以避免修改源资源。
+
+---
+
 ### v1.1.6 <span style="font-size:0.8em; color:gray; font-weight:normal;">— 2026-11-16</span>
 
 音频系统完善与模块配置拆分

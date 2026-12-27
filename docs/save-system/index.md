@@ -158,7 +158,7 @@ FinkFramework_Save/
 | 文件内容 | `DataUtil` 生成的 UTF-8 裸 JSON | FSV1 容器 + Odin Binary Payload |
 | 默认后缀 | `.json` | `.sav` |
 | 人工可读性 | 高，可直接检查 | 不面向人工编辑 |
-| AES | 始终关闭 | 复用全局 AES 配置，可选 |
+| AES | 始终关闭 | 使用独立的 `SaveSettingsAsset` AES 配置，可选（`v1.2.0` 起使用随机 Salt/IV 与 HMAC-SHA256 完整性校验，兼容读取旧密文） |
 | GZip | 始终关闭 | 可通过存档配置启用 |
 | 元数据 | 主要依赖 JSON 解析和文件时间 | 类型、格式、代数、时间、标志和 SHA-256 校验 |
 
