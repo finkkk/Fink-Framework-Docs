@@ -147,7 +147,6 @@ UniTask、Odin Serializer 和 ExcelDataReader 均随发行包提供；Newtonsoft
 - [使用文档](https://www.finkkk.cn/fink-framework)
 - [GitHub 仓库](https://github.com/finkkk/Fink-Framework)
 - [GitHub Releases](https://github.com/finkkk/Fink-Framework/releases)
-- [百度网盘镜像下载（提取码：2333）](https://pan.baidu.com/s/1obZYHwBI4ZVnavCiCPE8BA?pwd=2333)
 
 ## 依赖与致谢
 
